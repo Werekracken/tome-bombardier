@@ -1,25 +1,22 @@
 long_name = "Class: Bombardier"
 short_name = "bombardier"
 for_module = "tome"
-version = {1,7,2}
-addon_version = {0,0,1}
+version = {1,7,4}
+addon_version = {1,0,0}
 weight = 2000
 author = {"werekracken"}
-tags = {"bombardier", "alchemist", "class", "variant", "bomb"}
+tags = {"bombardier", "Bombardier", "alchemist", "Alchemist", "class", "Class"}
 homepage = "https://te4.org/user/102798/addons"
 description = [[
-Bombardier is a new class that is a variant of the Alchemist. Bombardiers forgo using a golem in order to focus more on the effects of their bombs and their own combat viability.
+A new Bombardier class which is a variant of the Alchemist. Bombardiers forgo using a golem in order to focus more on the effects of their bombs and their own combat viability.
 
-- No golem,
+- No golem.
 - Bombs never hurt self or allies.
-- Compared to Alchemists, Bombardier bombs do a little more damage at the low end, but a little less damage at the high end.
 - Flame bombs can stun, Ice bombs can slow and freeze, Acid bombs can disarm, and Lightning bombs can daze.
 - Alchemy infusion sustain cooldowns are reduced to 10 and the usage speed made instant to encourage switching.
-- The second talent in each alchemy tree is now a passive bomb effect that buffs self and allies or, in the case of the Explosives tree, debuffs enemies. The Smoke Bomb talent was removed for one of these passive bomb effects.
+- The second talent in each alchemy tree is now a passive bomb effect that buffs self and allies or, in the case of the Explosives tree, debuffs enemies. The Smoke Bomb talent from the flame-alchemy tree was removed for one of these passive bomb effects.
 
-Talent trees:
-
-Generic
+## Generic talents
 
 - technique/combat-training
 - spell/stone-alchemy
@@ -28,16 +25,22 @@ Generic
 - spell/aegis (locked)
 - spell/conveyance (locked)
 
-Class
+## Class talents
 
 - cunning/tactical
+- cunning/trapping
 - spell/enhancement
 - spell/explosives -- Bombardier's version of Alchemist's Explosive Admixtures
 - spell/flame-alchemy -- Bombardier's version of Alchemist's Fire Alchemy
 - spell/ice-alchemy -- Bombardier's version of Alchemist's Frost Alchemy
-- cunning/shadow-magic (locked)
+- cunning/artifice (locked)
 - spell/caustic-alchemy (locked) -- Bombardier's version of Alchemist's Acid Alchemy
 - spell/lightning-alchemy  (locked) -- Bombardier's version of Alchemist's Energy Alchemy
+
+## Changelog
+
+v1.0.0
+Initial release
 
 ]]
 overload = true
