@@ -35,7 +35,7 @@ newTalent{
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.COLD] = t.getIncrease(self, t)})
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		return true
 	end,
 	info = function(self, t)
@@ -43,7 +43,7 @@ newTalent{
 		return ([[When you throw your alchemist bombs, you infuse them with cold damage that slows by 20%% for 3 turns and has a 25%% chance to freeze your foes.
 		In addition all cold damage you do is increased by %d%%.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		format(daminc)
+		tformat(daminc)
 	end,
 }
 
@@ -71,7 +71,7 @@ newTalent{
 		return ([[While Frost Infusion is active, your bombs deposit a layer of ice on yourself and allies for %d turns.
 		This ice provides %d additional armour, %d Cold damage retaliation against melee attacks, and 50%% of damage is converted to Cold.
 		The duration increases with your talent level and Spellpower, and the armor and retaliation with Spellpower.]]):
-		format(duration, armor, dam)
+		tformat(duration, armor, dam)
 	end,
 }
 
@@ -94,7 +94,7 @@ newTalent{
 	end,
 	action = function(self, t)
 		local tg = self:getTalentTarget(t)
-		local grids = self:project(tg, self.x, self.y, DamageType.COLDNEVERMOVE, {dur=t.getDuration(self, t), dam=t.getDamage(self, t)})
+		self:project(tg, self.x, self.y, DamageType.COLDNEVERMOVE, {dur=t.getDuration(self, t), dam=t.getDamage(self, t)})
 		game.level.map:particleEmitter(self.x, self.y, tg.radius, "ball_ice", {radius=tg.radius})
 		game:playSoundNear(self, "talents/ice")
 		return true
@@ -103,7 +103,7 @@ newTalent{
 		local radius = self:getTalentRadius(t)
 		return ([[Invoke a blast of cold all around you with a radius of %d, doing %d Cold damage and freezing creatures to the ground for %d turns.
 		Affected creatures can still act, but cannot move.
-		The duration will increase with your Spellpower.]]):format(radius, damDesc(self, DamageType.COLD, t.getDamage(self, t)), t.getDuration(self, t))
+		The duration will increase with your Spellpower.]]):tformat(radius, damDesc(self, DamageType.COLD, t.getDamage(self, t)), t.getDuration(self, t))
 	end,
 }
 
@@ -130,7 +130,7 @@ newTalent{
 		self:talentTemporaryValue(ret, "ignore_direct_crits", t.critResist(self, t))
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		self:removeParticles(p.particle)
 		self:removeShaderAura("body_of_ice")
 		return true
@@ -141,6 +141,6 @@ newTalent{
 		return ([[Turn your body into pure ice, increasing your Cold damage affinity by %d%% and your physical resistance by %d%%.
 		You have a %d%% chance to shrug off all direct critical hits (physical, mental, spell).
 		The effects increase with your Spellpower.]]):
-		format(t.getAffinity(self, t), resist, crit)
+		tformat(t.getAffinity(self, t), resist, crit)
 	end,
 }

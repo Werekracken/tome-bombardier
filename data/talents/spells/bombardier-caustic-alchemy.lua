@@ -35,7 +35,7 @@ newTalent{
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.ACID] = t.getIncrease(self, t)})
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		return true
 	end,
 	info = function(self, t)
@@ -43,7 +43,7 @@ newTalent{
 		return ([[When you throw your alchemist bombs, you infuse them with explosive acid that has a 25%% chance to disarm for 3 turns.
 		In addition all acid damage you do is increased by %d%%.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		format(daminc)
+		tformat(daminc)
 	end,
 }
 
@@ -64,7 +64,7 @@ newTalent{
 		local duration = t.getDuration(self, t)
 		return ([[While Acid Infusion is active, your bombs apply a caustic coating to you and allies that lasts for %d turns and will cleanse 1 detrimental physical effect each turn.
 		The duration increases with Spellpower.]]):
-		format(duration)
+		tformat(duration)
 	end,
 }
 
@@ -121,7 +121,7 @@ newTalent{
 		return ([[A radius %d pool of acid spawns at the target location, doing %d Acid damage each turn for %d turns.
 		All creatures caught in the mire will be corroded by the acid, reducing their accuracy, armor, and defense for %d turns.
 		The damage will increase with your Spellpower.]]):
-		format(radius, damDesc(self, DamageType.ACID, damage), duration, cordur)
+		tformat(radius, damDesc(self, DamageType.ACID, damage), duration, cordur)
 	end,
 }
 
@@ -173,11 +173,7 @@ newTalent{
 
 				if self:checkHit(self:combatSpellpower(), target:combatSpellResist(), 0, 95, 5) then
 					target:crossTierEffect(target.EFF_SPELLSHOCKED, self:combatSpellpower())
-					if eff[1] == "effect" then
-						target:removeEffect(eff[2])
-					else
-						target:forceUseTalent(eff[2], {ignore_energy=true})
-					end
+					target:dispel(eff[2], self)
 				end
 			end
 
@@ -189,6 +185,6 @@ newTalent{
 		local damage = t.getDamage(self, t)
 		return ([[Acid erupts all around your target, dealing %d acid damage.
 		The acid attack is extremely distracting, and may remove up to %d physical or mental temporary effects or mental sustains (depending on the Spell Save of the target).
-		The damage and chance to remove effects will increase with your Spellpower.]]):format(damDesc(self, DamageType.ACID, damage), t.getRemoveCount(self, t))
+		The damage and chance to remove effects will increase with your Spellpower.]]):tformat(damDesc(self, DamageType.ACID, damage), t.getRemoveCount(self, t))
 	end,
 }

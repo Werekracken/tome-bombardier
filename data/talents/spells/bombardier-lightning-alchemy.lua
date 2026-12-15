@@ -35,15 +35,15 @@ newTalent{
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.LIGHTNING] = t.getIncrease(self, t)})
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		return true
 	end,
 	info = function(self, t)
 		local daminc = t.getIncrease(self, t)
-		return ([[When you throw your alchemist bombs, you infuse them with lightning damage that has a 25%% to daze your foes for 3 turns.
+		return ([[When you throw your alchemist bombs, you infuse them with lightning damage that has a 25%% chance to daze your foes for 3 turns.
 		In addition all lightning damage you do is increased by %d%%.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		format(daminc)
+		tformat(daminc)
 	end,
 }
 
@@ -80,7 +80,7 @@ newTalent{
 	mana = 40,
 	cooldown = 12,
 	requires_target = true,
-	tactical = { DISABLE = { disarm = 1 }, ATTACKAREA={PHYSICAL=1, LIGHTNING=1} },
+	tactical = { DISABLE = { stun = 1 }, ATTACKAREA={PHYSICAL=1, LIGHTNING=1} },
 	range = 0,
 	radius = function(self, t) return math.floor(self:combatTalentScale(t, 3, 8)) end,
 	getDuration = function(self, t) return math.floor(self:combatScale(self:combatSpellpower(0.03) * self:getTalentLevel(t), 2, 0, 7, 8)) end,
@@ -111,9 +111,8 @@ newTalent{
 
 			DamageType:get(DamageType.PHYSICAL).projector(self, px, py, DamageType.PHYSICAL, dam)
 			DamageType:get(DamageType.LIGHTNING).projector(self, px, py, DamageType.LIGHTNING, dam)
-			if actor:canBe("disarm") then
-				actor:setEffect(actor.EFF_DAZED, t.getDuration(self, t), {apply_power=self:combatSpellpower()})
-
+			if actor:canBe("stun") then
+				actor:setEffect(actor.EFF_DAZED, t.getDuration(self, t), {src=self, apply_power=self:combatSpellpower()})
 			end
 			if actor:canBe("knockback") then
 				actor:knockback(self.x, self.y, 3)
@@ -128,7 +127,7 @@ newTalent{
 		local radius = self:getTalentRadius(t)
 		return ([[By crushing an alchemist gem you generate a thunderclap in a cone of radius %d dealing %d physical damage and %d lightning damage.
 		All creatures caught inside are knocked back and dazed for %d turns.
-		The duration and damage will increase with your Spellpower.]]):format(radius, damDesc(self, DamageType.PHYSICAL, t.getDamage(self, t)), damDesc(self, DamageType.LIGHTNING, t.getDamage(self, t)), t.getDuration(self, t))
+		The duration and damage will increase with your Spellpower.]]):tformat(radius, damDesc(self, DamageType.PHYSICAL, t.getDamage(self, t)), damDesc(self, DamageType.LIGHTNING, t.getDamage(self, t)), t.getDuration(self, t))
 	end,
 }
 
@@ -140,7 +139,7 @@ newTalent{
 	cooldown = 40,
 	sustain_mana = 100,
 	points = 5,
-	range = function(self, t) return math.ceil(self:combatTalentLimit(t, 6, 1, 3)) end,
+	range = function(self, t) return math.ceil(self:combatTalentLimit(t, 6, 2.2, 5)) end,
 	tactical = { SELF = {DEFEND = 1, BUFF = 1}, ESCAPE = 0.5, CLOSEIN = 0.5, ATTACKAREA = {LIGHTNING = 0.5}},
 	getSpeed = function(self, t) return self:combatTalentScale(t, 0.05, 0.15, 0.90) end,
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 10, 70) end,
@@ -148,7 +147,7 @@ newTalent{
 	target = function(self, t) return{type="hit", range=self:getTalentRange(t), talent=t, friendlyblock=false, friendlyfire=false} end,
 	callbackOnActBase = function(self, t)
 		local tgts = {}
-		local grids = core.fov.circle_grids(self.x, self.y, 6, true)
+		local grids = core.fov.circle_grids(self.x, self.y, self:getTalentRange(t), true)
 		for x, yy in pairs(grids) do for y, _ in pairs(grids[x]) do
 			local a = game.level.map(x, y, Map.ACTOR)
 			if a and self:reactionToward(a) < 0 then
@@ -164,8 +163,8 @@ newTalent{
 			table.remove(tgts, id)
 
 			self:project(tg, a.x, a.y, DamageType.LIGHTNING, self:spellCrit(t.getDamage(self, t)))
-			if core.shader.active() then game.level.map:particleEmitter(a.x, a.y, tg.radius, "ball_lightning_beam", {radius=1, tx=x, ty=y}, {type="lightning"})
-			else game.level.map:particleEmitter(a.x, a.y, tg.radius, "ball_lightning_beam", {radius=1, tx=x, ty=y}) end
+			if core.shader.active() then game.level.map:particleEmitter(a.x, a.y, tg.radius, "ball_lightning_beam", {radius=1}, {type="lightning"})
+			else game.level.map:particleEmitter(a.x, a.y, tg.radius, "ball_lightning_beam", {radius=1}) end
 			game:playSoundNear(self, "talents/lightning")
 		end
 	end,
@@ -175,14 +174,14 @@ newTalent{
 		if not p.last_life then p.last_life = self.life end
 		local min = self.max_life * 0.2
 		if self.life <= p.last_life - min then
-			game.logSeen(self, "#LIGHT_STEEL_BLUE#%s is energized by all the damage taken!", self.name:capitalize())
+			game.logSeen(self, "#LIGHT_STEEL_BLUE#%s is energized by all the damage taken!", self:getName():capitalize())
 			self.energy.value = self.energy.value + (t.getTurn(self, t) * game.energy_to_act / 100)
 		end
 		p.last_life = self.life
 	end,
 	activate = function(self, t)
 		game:playSoundNear(self, "talents/lightning")
-		local ret = {name = self.name:capitalize().."'s "..t.name}
+		local ret = {name = ("%s's %s"):tformat(self:getName():capitalize(), t.name)}
 		self:talentTemporaryValue(ret, "movement_speed", t.getSpeed(self, t))
 		ret.last_life = self.life
 
@@ -192,7 +191,7 @@ newTalent{
 
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		self:removeParticles(p.particle)
 		return true
 	end,
@@ -206,6 +205,6 @@ newTalent{
 		In addition, damage to your health will energize you.
 		At the start of each turn in which you have lost at least %d life (20%% of your maximum life) since your last turn, you will gain %d%% of a turn.
 		The effects increase with your Spellpower.]]):
-		format(speed, range, damDesc(self, DamageType.LIGHTNING, dam), self.max_life * 0.2, turn)
+		tformat(speed, range, damDesc(self, DamageType.LIGHTNING, dam), self.max_life * 0.2, turn)
 	end,
 }
