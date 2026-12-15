@@ -41,6 +41,6 @@ This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Bombardier class
 
 ## Changelog
 
-- v1.0.2 Updated for ToME 1.7.6 and rebalanced as a melee alchemist. Infusions now add elemental damage to melee attacks, spell/enhancement was removed, spell/aegis is unlocked, stats favor Magic, and the bomb coatings were rebalanced. Fixed bugs in Living Lightning, Thunderclap, Dissolving Acid, Caustic Mire and Caustic Cleanse.
+- v1.0.2 Updated for ToME 1.7.6 and rebalanced. Infusions now add elemental damage to melee attacks, spell/enhancement was removed, spell/aegis is unlocked, stats favor Magic, and the bomb coatings were rebalanced. Fixed bugs in Living Lightning, Thunderclap, Dissolving Acid, Caustic Mire and Caustic Cleanse.
 - v1.0.1 Fix Flash Freeze.
 - v1.0.0 Initial release.
