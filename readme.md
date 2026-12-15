@@ -40,9 +40,10 @@ This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Bombardier class
 - spell/ice-alchemy -- Bombardier's version of Alchemist's Frost Alchemy
 - cunning/artifice (locked)
 - spell/caustic-alchemy (locked) -- Bombardier's version of Alchemist's Acid Alchemy
-- spell/lightning-alchemy  (locked) -- Bombardier's version of Alchemist's Energy Alchemy
+- spell/lightning-alchemy (locked) -- Bombardier's version of Alchemist's Energy Alchemy
 
 ## Changelog
 
-v1.0.0
-Initial release
+- v1.0.0 Initial release.
+- v1.0.1 Fix Flash Freeze.
+- v1.0.2 Updated for ToME 1.7.6. Living Lightning now strikes only foes within its shown range, which now matches the 1.7.6 Alchemist version (3 to 5 tiles); before, it struck foes up to 6 tiles away. Thunderclap's daze now checks stun immunity instead of disarm immunity. The Dynamic Recharge effect now shows its icon. Dissolving Acid removes effects the way the 1.7.6 Alchemist version does. Fixed typos in several talent descriptions.

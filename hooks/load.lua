@@ -1,3 +1,7 @@
+-- Class: Bombardier
+-- Loads the Bombardier talents, timed effects and birth descriptor after the
+-- game loads its own definitions.
+
 local class = require "engine.class"
 local Birther = require "engine.Birther"
 local ActorTalents = require "engine.interface.ActorTalents"
