@@ -4,16 +4,17 @@ newBirthDescriptor{
 	type = "subclass",
 	name = "Bombardier",
 	desc = {
-		"Bombardiers are a variant of the Alchemist. They use alchemist bombs, but forgo a golem in to focus more on the effects of their bombs and their own combat viability.",
-		"Their most important stats are Magic and Cunning, but they find every stat valuable.",
+		"Bombardiers are a variant of the Alchemist. They use alchemist bombs, but forgo a golem to focus more on the effects of their bombs and their own combat viability.",
+		"Their infusions also empower their melee attacks, and their bombs coat themselves and their allies caught in the blast.",
+		"Their most important stats are Magic and Constitution.",
 		"",
 		"#GOLD#Stat modifiers:",
-		"#LIGHT_BLUE# * +2 Strength, +2 Dexterity, +2 Constitution",
-		"#LIGHT_BLUE# * +2 Magic, +2 Willpower, +2 Cunning",
+		"#LIGHT_BLUE# * +1 Strength, +1 Dexterity, +2 Constitution",
+		"#LIGHT_BLUE# * +4 Magic, +0 Willpower, +1 Cunning",
 		"#GOLD#Life per level:#LIGHT_BLUE# +2",
 	},
 	power_source = {arcane=true},
-	stats = { str=2, dex=2, con=2, mag=2, wil=2, cun=2 },
+	stats = { str=1, dex=1, con=2, mag=4, cun=1 },
 	--not_on_random_boss = true,
 	birth_example_particles = {
 		function(actor)
@@ -30,12 +31,11 @@ newBirthDescriptor{
 		["spell/staff-combat"]={true, 0.3},
 		["spell/conveyance"]={false, 0.3},
 		["cunning/survival"]={false, 0.0},
-		["spell/aegis"]={false, 0.3},
+		["spell/aegis"]={true, 0.3},
 
 		--Class
 		["cunning/trapping"]={true, 0.3},
 		["cunning/tactical"]={true, 0.3},
-		["spell/enhancement"]={true, 0.3},
 		["spell/bombardier-explosives"]={true, 0.3},
 		["spell/bombardier-flame-alchemy"]={true, 0.3},
 		["spell/bombardier-ice-alchemy"]={true, 0.3},

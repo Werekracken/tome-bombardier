@@ -28,22 +28,25 @@ newTalent{
 	no_energy = true,
 	tactical = { BUFF = 2 },
 	getIncrease = function(self, t) return self:combatTalentScale(t, 0.05, 0.25) * 100 end,
+	getMeleeDamage = function(self, t) return self:combatTalentSpellDamage(t, 4, 30) end,
 	sustain_slots = 'alchemy_infusion',
 	activate = function(self, t)
 		game:playSoundNear(self, "talents/arcane")
 		local ret = {}
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.FIRE] = t.getIncrease(self, t)})
+		self:talentTemporaryValue(ret, "melee_project", {[DamageType.FIRE] = t.getMeleeDamage(self, t)})
 		return ret
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		return true
 	end,
 	info = function(self, t)
 		local daminc = t.getIncrease(self, t)
 		return ([[When you throw your alchemist bombs, you infuse them with flames that burn for a few turns and has a 25%% chance to add an additional burn for 3 turns that stuns as well.
 		In addition all fire damage you do is increased by %d%%.
+		Your melee attacks also deal %d fire damage.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		format(daminc)
+		tformat(daminc, damDesc(self, DamageType.FIRE, t.getMeleeDamage(self, t)))
 	end,
 }
 
@@ -55,7 +58,7 @@ newTalent{
 	points = 5,
 	getDuration = function(self, t) return math.floor(self:combatScale(self:combatSpellpower(0.03) * self:getTalentLevel(t), 2, 0, 10, 8)) end,
 	getPower = function(self, t) return self:combatTalentScale(t, 10, 25) end,
-	getCrit = function(self, t) return self:combatTalentScale(t, 3, 15) end,
+	getCrit = function(self, t) return self:combatTalentScale(t, 3, 10) end,
 	applyEffect = function(self, t, target)
 		local duration = t.getDuration(self, t)
 		local penpower = t.getPower(self, t)
@@ -68,9 +71,9 @@ newTalent{
 		local duration = t.getDuration(self, t)
 		local power = t.getPower(self, t)
 		local crit = t.getCrit(self, t)
-		return ([[While Flame Infusion is active, your bombs invigorate allies and yourself by increasing all damage penetration by %d%% and increasing all critical strike chances by %d%% for the next %d turns.
+		return ([[While Flame Infusion is active, your bombs invigorate you and allies caught in the blast by increasing all damage penetration by %d%% and increasing all critical strike chances by %d%% for the next %d turns.
 		The duration increases with Spellpower.]]):
-		format(power, crit, duration)
+		tformat(power, crit, duration)
 	end,
 }
 
@@ -89,12 +92,12 @@ newTalent{
 	end,
 	tactical = { ATTACKAREA = { FIRE = 2 } },
 	getDuration = function(self, t) return math.floor(self:combatScale(self:combatSpellpower(0.05) + self:getTalentLevel(t), 5, 0, 12.67, 7.66)) end,
-	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 5, 120) end,
+	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 20, 175) end,
 	action = function(self, t)
 		-- Add a lasting map effect
 		local ef = game.level.map:addEffect(self,
 			self.x, self.y, t.getDuration(self, t),
-			DamageType.FIRE_FRIENDS, t.getDamage(self, t),
+			DamageType.FIRE_FRIENDS, self:spellCrit(t.getDamage(self, t)),
 			3,
 			5, nil,
 			{type="firestorm", only_one=true},
@@ -115,7 +118,7 @@ newTalent{
 		return ([[A furious fire storm rages around the caster, doing %d fire damage in a radius of 3 each turn for %d turns.
 		You closely control the firestorm, preventing it from harming your party members.
 		The damage and duration will increase with your Spellpower.]]):
-		format(damDesc(self, DamageType.FIRE, damage), duration)
+		tformat(damDesc(self, DamageType.FIRE, damage), duration)
 	end,
 }
 
@@ -178,16 +181,16 @@ newTalent{
 	end,
 	activate = function(self, t)
 		game:playSoundNear(self, "talents/fireflash")
-		game.logSeen(self, "#FF8000#%s turns into pure flame!", self.name:capitalize())
+		game.logSeen(self, "#FF8000#%s turns into pure flame!", self:getName():capitalize())
 		self:addShaderAura("body_of_fire", "awesomeaura", {time_factor=3500, alpha=1, flame_scale=1.1}, "particles_images/wings.png")
 		return {
 			onhit = self:addTemporaryValue("on_melee_hit", {[DamageType.FIRE]=t.getFireDamageOnHit(self, t)}),
 			res = self:addTemporaryValue("resists", {[DamageType.FIRE] = t.getResistance(self, t)}),
 		}
 	end,
-	deactivate = function(self, t, p) --luacheck: ignore 212
+	deactivate = function(self, t, p)
 		self:removeShaderAura("body_of_fire")
-		game.logSeen(self, "#FF8000#The raging fire around %s calms down and disappears.", self.name)
+		game.logSeen(self, "#FF8000#The raging fire around %s calms down and disappears.", self:getName())
 		self:removeTemporaryValue("on_melee_hit", p.onhit)
 		self:removeTemporaryValue("resists", p.res)
 		return true
@@ -199,6 +202,6 @@ newTalent{
 		return ([[Turn your body into pure flame, increasing your fire resistance by %d%%, burning any creatures striking you in melee for %d fire damage, and randomly launching up to %d slow-moving fire bolt(s) per turn at targets in sight, each dealing %d fire damage.
 		The projectiles safely go through your friends without harming them.
 		The damage and resistance will increase with your Spellpower.]]):
-		format(res,onhitdam, t.getNumber(self, t), insightdam)
+		tformat(res,onhitdam, t.getNumber(self, t), insightdam)
 	end,
 }

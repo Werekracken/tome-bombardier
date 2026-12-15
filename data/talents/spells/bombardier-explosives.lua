@@ -61,7 +61,7 @@ newTalent{
 		-- Compare theorical AOE zone with actual zone and adjust damage accordingly
 		if self:knowTalent(self.T_BOMBARDIER_EXPLOSION_EXPERT) then
 			local nb = 0
-			local grids = self:project(tg, x, y, function(tx, ty) end) --luacheck: ignore 212
+			local grids = self:project(tg, x, y, function(tx, ty) end)
 			if grids then for px, ys in pairs(grids or {}) do for py, _ in pairs(ys) do nb = nb + 1 end end end
 			if nb > 0 then
 				dam = dam + dam * self:callTalent(self.T_BOMBARDIER_EXPLOSION_EXPERT, "minmax", nb)
@@ -133,7 +133,7 @@ newTalent{
 		return ([[Imbue an alchemist gem with an explosive charge of mana and throw it. Your fine control of the explosion makes it so that it doesn't affect you or your allies.
 		The gem will explode for %d %s to enemies.
 		Each kind of gem will also provide a specific effect.
-		The damage will improve with better gems and with your Spellpower.]]):format(dam, DamageType:get(damtype).name)
+		The damage will improve with better gems and with your Spellpower.]]):tformat(dam, DamageType:get(damtype).name)
 	end,
 }
 
@@ -151,9 +151,9 @@ newTalent{
 	end,
 	info = function(self, t)
 		local power = t.getPower(self, t)
-		return ([[Your alchemist bombs intimidate enemies caught in the blast. Attack power, mind power, and spellpower are be reduced by %d for 1 turn (unless fear immune).
-		The redutcion power increases with talent level and Spellpower.]]):
-		format(power)
+		return ([[Your alchemist bombs intimidate enemies caught in the blast. Attack power, mind power, and spellpower are reduced by %d for 1 turn (unless fear immune).
+		The reduction increases with talent level and Spellpower.]]):
+		tformat(power)
 	end,
 }
 
@@ -181,7 +181,7 @@ newTalent{
 		local min, max = t.minmax(self, t)
 		return ([[Your alchemist bombs now affect a radius of %d around them.
 		Explosion damage may increase by %d%% (if the explosion is not contained) to %d%% if the area of effect is confined.]]):
-		format(t.getRadius(self, t), min*100, max*100) --I5
+		tformat(t.getRadius(self, t), min*100, max*100) --I5
 	end,
 }
 
@@ -198,8 +198,7 @@ newTalent{
 	requires_target = true,
 	target = function(self, t)
 		local ammo = self:hasAlchemistWeapon()
-		local friendlyfire = false
-		return {type="ball", range=self:getTalentRange(t)+(ammo and ammo.alchemist_bomb and ammo.alchemist_bomb.range or 0), radius=self:getTalentRadius(t), friendlyfire=friendlyfire, talent=t}
+		return {type="ball", range=self:getTalentRange(t)+(ammo and ammo.alchemist_bomb and ammo.alchemist_bomb.range or 0), radius=self:getTalentRadius(t), friendlyfire=false, talent=t}
 	end,
 	tactical = { ATTACKAREA = { PHYSICAL = 2 }, DISABLE = { knockback = 2 } },
 	computeDamage = function(self, t, ammo)
@@ -233,11 +232,9 @@ newTalent{
 		local tmp = {}
 		local grids = self:project(tg, x, y, function(tx, ty)
 			local d = dam
-			-- Protect yourself
+			-- Protect yourself; the target's friendlyfire=false already skips allies
 			if tx == self.x and ty == self.y then d = dam * (1 - prot) end
-			-- Protect allies
-			if target and self:reactionToward(target) >= 0 and tx == target.x and ty == target.y then d = dam * (1 - prot) end
-			if d == 0 then return end
+			if d <= 0 then return end
 
 			local target = game.level.map(tx, ty, Map.ACTOR)
 			dam_done = dam_done + DamageType:get(damtype).projector(self, tx, ty, damtype, d, tmp)
@@ -265,12 +262,12 @@ newTalent{
 	end,
 	info = function(self, t)
 		local ammo = self:hasAlchemistWeapon()
-		local dam
+		local dam = 1
 		if ammo then dam = t.computeDamage(self, t, ammo) end
 		dam = damDesc(self, DamageType.PHYSICAL, dam)
 		return ([[Crush together two alchemist gems, making them extremely unstable.
 		You then throw them to a target area, where they explode on impact, dealing %d physical damage and knocking back any creatures in the blast radius.
 		Each kind of gem will also provide a specific effect.
-		The damage will improve with better gems and with your Spellpower.]]):format(dam)
+		The damage will improve with better gems and with your Spellpower.]]):tformat(dam)
 	end,
 }
