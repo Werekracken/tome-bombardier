@@ -86,9 +86,9 @@ newTalent{
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 7, 60) end,
 	getDuration = function(self, t) return math.floor(self:combatTalentScale(t, 6, 10)) end,
 	getCorrodeDur = function(self, t) return math.floor(self:combatTalentScale(t, 2.3, 3.8)) end,
-	getAtk = function(self, t) return self:combatTalentMindDamage(t, 2, 20) end,
-	getArmor = function(self, t) return self:combatTalentMindDamage(t, 2, 20) end,
-	getDefense = function(self, t) return self:combatTalentMindDamage(t, 2, 20) end,
+	getAtk = function(self, t) return self:combatTalentSpellDamage(t, 2, 20) end,
+	getArmor = function(self, t) return self:combatTalentSpellDamage(t, 2, 20) end,
+	getDefense = function(self, t) return self:combatTalentSpellDamage(t, 2, 20) end,
 	action = function(self, t)
 		local duration = t.getDuration(self, t)
 		local cordur = t.getCorrodeDur(self, t)
@@ -103,7 +103,7 @@ newTalent{
 		-- Add a lasting map effect
 		game.level.map:addEffect(self,
 			x, y, duration,
-			DamageType.ACID_CORRODE, {dam=self:spellCrit(t.getDamage(self, t)), dur=cordur, atk=atk, armor=armor, defense=defense},
+			DamageType.BOMBARDIER_ACID_CORRODE, {dam=self:spellCrit(t.getDamage(self, t)), dur=cordur, atk=atk, armor=armor, defense=defense},
 			self:getTalentRadius(t),
 			5, nil,
 			{zdepth=6, type="mucus"},
@@ -119,9 +119,9 @@ newTalent{
 		local duration = t.getDuration(self, t)
 		local radius = self:getTalentRadius(t)
 		return ([[A radius %d pool of acid spawns at the target location, doing %d Acid damage each turn for %d turns.
-		All creatures caught in the mire will be corroded by the acid, reducing their accuracy, armor, and defense for %d turns.
-		The damage will increase with your Spellpower.]]):
-		tformat(radius, damDesc(self, DamageType.ACID, damage), duration, cordur)
+		All creatures caught in the mire will be corroded by the acid, reducing their accuracy by %d, armor by %d, and defense by %d for %d turns.
+		The damage, the reductions and the chance to corrode will increase with your Spellpower.]]):
+		tformat(radius, damDesc(self, DamageType.ACID, damage), duration, t.getAtk(self, t), t.getArmor(self, t), t.getDefense(self, t), cordur)
 	end,
 }
 

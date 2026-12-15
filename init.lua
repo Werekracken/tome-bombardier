@@ -45,7 +45,7 @@ Class talents
 
 - v1.0.0 Initial release.
 - v1.0.1 Fix Flash Freeze.
-- v1.0.2 Updated for ToME 1.7.6. Living Lightning now strikes only foes within its shown range, which now matches the 1.7.6 Alchemist version (3 to 5 tiles); before, it struck foes up to 6 tiles away. Thunderclap's daze now checks stun immunity instead of disarm immunity. The Dynamic Recharge effect now shows its icon. Dissolving Acid removes effects the way the 1.7.6 Alchemist version does. Fixed typos in several talent descriptions.
+- v1.0.2 Updated for ToME 1.7.6. Living Lightning now strikes only foes within its shown range, which now matches the 1.7.6 Alchemist version (3 to 5 tiles); before, it struck foes up to 6 tiles away. Thunderclap's daze now checks stun immunity instead of disarm immunity. The Dynamic Recharge effect now shows its icon. Dissolving Acid removes effects the way the 1.7.6 Alchemist version does. Fixed typos in several talent descriptions. Fire Storm now deals 20 to 175 damage per turn and can crit, and Ice Core grants 8% to 25% cold affinity, as in the 1.7.6 Alchemist versions. Caustic Mire's accuracy, armor and defense reductions now scale with Spellpower instead of Mindpower, and are resisted with Spellpower. Caustic Cleanse now lasts the number of turns its tooltip shows; before, turns in which it removed an ailment did not count.
 ]]
 overload = true
 superload = false

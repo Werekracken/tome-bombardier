@@ -35,8 +35,7 @@ newEffect{
 	deactivate = function(self, eff)
 	end,
 	on_timeout = function(self, eff)
-		local cleanse = self:removeEffectsFilter(self, {type="physical", status="detrimental"}, 1)
-		if cleanse > 0 then eff.dur = eff.dur + 1 end
+		self:removeEffectsFilter(self, {type="physical", status="detrimental"}, 1)
 	end,
 }
 

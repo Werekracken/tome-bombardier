@@ -58,6 +58,9 @@ files["data/talents/spells/"] = {
     return all
   end)(),
 }
+files["data/damage_types.lua"] = {
+  read_globals = { "newDamageType", "DamageType", "Map" },
+}
 files["data/timed_effects.lua"] = {
   read_globals = { "newEffect", "DamageType" },
 }
