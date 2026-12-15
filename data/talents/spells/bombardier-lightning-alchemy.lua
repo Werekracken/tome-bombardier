@@ -28,11 +28,13 @@ newTalent{
 	no_energy = true,
 	tactical = { BUFF = 2 },
 	getIncrease = function(self, t) return self:combatTalentScale(t, 0.05, 0.25) * 100 end,
+	getMeleeDamage = function(self, t) return self:combatTalentSpellDamage(t, 4, 30) end,
 	sustain_slots = 'alchemy_infusion',
 	activate = function(self, t)
 		game:playSoundNear(self, "talents/arcane")
 		local ret = {}
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.LIGHTNING] = t.getIncrease(self, t)})
+		self:talentTemporaryValue(ret, "melee_project", {[DamageType.LIGHTNING] = t.getMeleeDamage(self, t)})
 		return ret
 	end,
 	deactivate = function(self, t, p)
@@ -42,8 +44,9 @@ newTalent{
 		local daminc = t.getIncrease(self, t)
 		return ([[When you throw your alchemist bombs, you infuse them with lightning damage that has a 25%% chance to daze your foes for 3 turns.
 		In addition all lightning damage you do is increased by %d%%.
+		Your melee attacks also deal %d lightning damage.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		tformat(daminc)
+		tformat(daminc, damDesc(self, DamageType.LIGHTNING, t.getMeleeDamage(self, t)))
 	end,
 }
 
@@ -53,7 +56,7 @@ newTalent{
 	require = spells_req_high2,
 	mode = "passive",
 	points = 5,
-	getChance = function(self, t) return math.floor(self:combatTalentLimit(t, 100, 15, 50)) end,
+	getChance = function(self, t) return math.floor(self:combatTalentLimit(t, 100, 35, 75)) end,
 	getDuration = function(self, t) return math.floor(self:combatScale(self:combatSpellpower(0.03) * self:getTalentLevel(t), 2, 0, 10, 8)) end,
 	applyEffect = function(self, t, target)
 		local duration = t.getDuration(self, t)
@@ -65,7 +68,7 @@ newTalent{
 	info = function(self, t)
 		local duration = t.getDuration(self, t)
 		local chance = t.getChance(self, t)
-		return ([[While Lightning Infusion is active, your bombs energize you and allies for %d turns.
+		return ([[While Lightning Infusion is active, your bombs energize you and allies caught in the blast for %d turns.
 		While energized, all talents on cooldown have %d%% chance to be reduced by 1.
 		The duration increases with your talent level and Spellpower, and the chance with talent level.]]):
 		tformat(duration, chance)

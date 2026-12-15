@@ -28,11 +28,13 @@ newTalent{
 	no_energy = true,
 	tactical = { BUFF = 2 },
 	getIncrease = function(self, t) return self:combatTalentScale(t, 0.05, 0.25) * 100 end,
+	getMeleeDamage = function(self, t) return self:combatTalentSpellDamage(t, 4, 30) end,
 	sustain_slots = 'alchemy_infusion',
 	activate = function(self, t)
 		game:playSoundNear(self, "talents/arcane")
 		local ret = {}
 		self:talentTemporaryValue(ret, "inc_damage", {[DamageType.COLD] = t.getIncrease(self, t)})
+		self:talentTemporaryValue(ret, "melee_project", {[DamageType.COLD] = t.getMeleeDamage(self, t)})
 		return ret
 	end,
 	deactivate = function(self, t, p)
@@ -42,8 +44,9 @@ newTalent{
 		local daminc = t.getIncrease(self, t)
 		return ([[When you throw your alchemist bombs, you infuse them with cold damage that slows by 20%% for 3 turns and has a 25%% chance to freeze your foes.
 		In addition all cold damage you do is increased by %d%%.
+		Your melee attacks also deal %d cold damage.
 		You cannot have more than one alchemist infusion sustain active at once.]]):
-		tformat(daminc)
+		tformat(daminc, damDesc(self, DamageType.COLD, t.getMeleeDamage(self, t)))
 	end,
 }
 
@@ -54,7 +57,7 @@ newTalent{
 	mode = "passive",
 	points = 5,
 	getDuration = function(self, t) return math.floor(self:combatScale(self:combatSpellpower(0.03) * self:getTalentLevel(t), 2, 0, 10, 8)) end,
-	getArmor = function(self, t) return self:combatTalentSpellDamage(t, 5, 20) end,
+	getArmor = function(self, t) return self:combatTalentSpellDamage(t, 10, 25) end,
 	getDamage = function(self, t) return self:combatTalentSpellDamage(t, 5, 50) end,
 	applyEffect = function(self, t, target)
 		local duration = t.getDuration(self, t)
@@ -68,7 +71,7 @@ newTalent{
 		local duration = t.getDuration(self, t)
 		local dam = self and self:damDesc(engine.DamageType.COLD, t.getDamage(self, t)) or 0
 		local armor = t.getArmor(self, t)
-		return ([[While Frost Infusion is active, your bombs deposit a layer of ice on yourself and allies for %d turns.
+		return ([[While Frost Infusion is active, your bombs deposit a layer of ice on you and allies caught in the blast for %d turns.
 		This ice provides %d additional armour, %d Cold damage retaliation against melee attacks, and 50%% of damage is converted to Cold.
 		The duration increases with your talent level and Spellpower, and the armor and retaliation with Spellpower.]]):
 		tformat(duration, armor, dam)

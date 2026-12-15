@@ -21,15 +21,16 @@ newEffect{
 newEffect{
 	name = "BOMBARDIER_CAUSTIC_CLEANSE", image = "talents/bombardier_caustic_cleanse.png",
 	desc = _t"Caustic Cleanse",
-	long_desc = function(self, eff) return ("The target has 1 physical ailment cleansed each turn."):
-		tformat() end,
+	long_desc = function(self, eff) return ("The target has 1 physical ailment cleansed each turn and physical resistance increased by %d%%."):
+		tformat(eff.resist) end,
 	type = "magical",
 	subtype = { acid=true, },
 	status = "beneficial",
-	parameters = {},
+	parameters = {resist=5},
 	on_gain = function(self, err) return _t"#Target# is being cleansed of physical ailments.", _t"+Caustic Cleanse" end,
 	on_lose = function(self, err) return _t"#Target# is no longer being cleansed.", _t"-Caustic Cleanse" end,
 	activate = function(self, eff)
+		self:effectTemporaryValue(eff, "resists", {[DamageType.PHYSICAL]=eff.resist})
 		self:removeEffectsFilter(self, {type="physical", status="detrimental"}, 1)
 	end,
 	deactivate = function(self, eff)
