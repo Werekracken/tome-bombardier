@@ -58,6 +58,8 @@ If the imitation goes stale, the two disagree.
 
 **Read the game's files, don't start the game.** ToME's archives (`.team`) are zip files. `tests/support/gamecode.lua` reads single files from them with Windows' own `tar`. No game code is copied into this repo.
 
+**Fail quickly and say what broke.** Checks on ToME's text use `gamecode.assertHas`, not LuaUnit's own text checks such as `assertStrContains`. Those put the whole file in the failure message and can take minutes to report it. No test here searches ToME's text yet, because running its code tells more.
+
 ## Decisions
 
 | Decision | Why |
@@ -72,7 +74,7 @@ If the imitation goes stale, the two disagree.
 ## Adding a test
 
 1. Add a scenario to `tests/cases/talent_behavior.lua`, and it runs in both suites. For what a new character starts with, add to `tests/cases/character_creation.lua`. Put a new test file in `tests/cases`, say at the top which suites it runs in, and add it to them in `tests/run.lua`.
-2. If it needs a new stub, keep it to a few lines. If it needs another of ToME's talent files, add that to the list in `tests/support/tome.lua`.
+2. If it needs a new stub, keep it to a few lines. If it needs another of ToME's talent files, add that to the list in `tests/support/tome.lua`. To check ToME's text instead, use `gamecode.assertHas`.
 3. **Break the addon on purpose and check that the test fails.** For a bug fix, check that it fails without the fix.
 
 If an integration test fails after a ToME update and the same unit test passes, ToME's code no longer behaves like the imitation, or now uses something the tests don't stub. Fix the addon and its stub together, then playtest that feature.
