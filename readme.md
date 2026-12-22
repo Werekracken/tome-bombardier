@@ -45,6 +45,7 @@ See [TESTING.md](TESTING.md) for how the addon is tested and how to run the chec
 
 ## Changelog
 
+- v1.0.3 Thunderclap now knocks back the foes it dazes. The disarm of acid bombs now uses Spellpower instead of Mindpower.
 - v1.0.2 Updated for ToME 1.7.6 and rebalanced. Infusions now add elemental damage to melee attacks, spell/enhancement was removed, spell/aegis is unlocked, stats favor Magic, and the bomb coatings were rebalanced. Fixed bugs in Living Lightning, Thunderclap, Dissolving Acid, Caustic Mire and Caustic Cleanse.
 - v1.0.1 Fix Flash Freeze.
 - v1.0.0 Initial release.
