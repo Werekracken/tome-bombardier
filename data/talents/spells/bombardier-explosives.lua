@@ -26,7 +26,7 @@ newTalent{
 		local inc_dam = 0
 		local damtype = DamageType.PHYSICAL
 		local particle = "ball_physical"
-		if self:isTalentActive(self.T_BOMBARDIER_ACID_INFUSION) then damtype = DamageType.ACID_DISARM; particle = "ball_acid"
+		if self:isTalentActive(self.T_BOMBARDIER_ACID_INFUSION) then damtype = DamageType.BOMBARDIER_ACID_DISARM; particle = "ball_acid"
 		elseif self:isTalentActive(self.T_BOMBARDIER_LIGHTNING_INFUSION) then damtype = DamageType.LIGHTNING_DAZE; particle = "ball_lightning_beam"
 		elseif self:isTalentActive(self.T_BOMBARDIER_FROST_INFUSION) then damtype = DamageType.ICE_SLOW; particle = "ball_ice"
 		elseif self:isTalentActive(self.T_BOMBARDIER_FIRE_INFUSION) then damtype = DamageType.FIRE_STUN; particle = "fireflash"

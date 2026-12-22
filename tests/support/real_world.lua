@@ -82,8 +82,8 @@ return function()
 	function world.newActor(props)
 		props.max_life, props.body = props.max_life or 1000, body
 		props.life = props.max_life
-		-- Foes never resist. Disarming acid uses mindpower.
-		props.combat_spellpower, props.combat_mindpower = 200, 200
+		-- Foes never resist spells.
+		props.combat_spellpower = 200
 		return enter(Actor.new(props))
 	end
 	function world.descriptor(type, name) return G.engine.Birther:getBirthDescriptor(type, name) end

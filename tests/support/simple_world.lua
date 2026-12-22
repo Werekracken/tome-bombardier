@@ -12,7 +12,6 @@ local damage_types = {
 	PHYSICAL = {}, FIRE = {}, COLD = {}, LIGHTNING = {}, ACID = {},
 	FIRE_STUN = {"FIRE", "EFF_BURNING_SHOCK", immunity = "stun"},
 	ICE_SLOW = {"COLD", "EFF_SLOW"},
-	ACID_DISARM = {"ACID", "EFF_DISARMED", immunity = "disarm"},
 	LIGHTNING_DAZE = {"LIGHTNING", "EFF_DAZED", immunity = "stun"},
 	SPELLKNOCKBACK = {"PHYSICAL", knockback = true},
 	FIRE_FRIENDS = {"FIRE"},
