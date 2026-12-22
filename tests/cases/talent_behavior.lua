@@ -119,16 +119,16 @@ return function(newWorld)
 
 	function tests.test_the_other_attacks_hit_foes_and_leave_friends_alone()
 		for id, expected in pairs{
-			T_BOMBARDIER_SHOCKWAVE_BOMB = {"PHYSICAL"},
+			T_BOMBARDIER_SHOCKWAVE_BOMB = {"PHYSICAL", knockback = true},
 			T_BOMBARDIER_FLASH_FREEZE = {"COLD", "EFF_FROZEN_FEET"},
-			T_BOMBARDIER_THUNDERCLAP = {"LIGHTNING", "EFF_DAZED"},
+			T_BOMBARDIER_THUNDERCLAP = {"LIGHTNING", "EFF_DAZED", knockback = true},
 			T_BOMBARDIER_DISSOLVING_ACID = {"ACID"},
 		} do
 			tests.setUp()
 			lu.assertTrue(use(id), id)
 			lu.assertTrue(foe.hits[expected[1]] > 0, id)
 			if expected[2] then lu.assertNotNil(foe:hasEffect(expected[2]), id) end
-			if id == "T_BOMBARDIER_SHOCKWAVE_BOMB" then lu.assertTrue(foe.x > 21, "not knocked back") end
+			lu.assertEquals(foe.x > 21, expected.knockback or false, id)
 			assertFriendsUnharmed()
 		end
 	end
