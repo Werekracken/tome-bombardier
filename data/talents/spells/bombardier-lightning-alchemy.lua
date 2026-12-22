@@ -114,12 +114,13 @@ newTalent{
 
 			DamageType:get(DamageType.PHYSICAL).projector(self, px, py, DamageType.PHYSICAL, dam)
 			DamageType:get(DamageType.LIGHTNING).projector(self, px, py, DamageType.LIGHTNING, dam)
-			if actor:canBe("stun") then
-				actor:setEffect(actor.EFF_DAZED, t.getDuration(self, t), {src=self, apply_power=self:combatSpellpower()})
-			end
+			-- Knock back first: dazed creatures cannot be moved.
 			if actor:canBe("knockback") then
 				actor:knockback(self.x, self.y, 3)
 				actor:crossTierEffect(actor.EFF_OFFBALANCE, self:combatSpellpower())
+			end
+			if actor:canBe("stun") then
+				actor:setEffect(actor.EFF_DAZED, t.getDuration(self, t), {src=self, apply_power=self:combatSpellpower()})
 			end
 		end, dam)
 		game.level.map:particleEmitter(self.x, self.y, tg.radius, "gravity_breath", {radius=tg.radius, tx=x-self.x, ty=y-self.y, allow=core.shader.allow("distort")})
