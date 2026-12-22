@@ -39,6 +39,10 @@ This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Bombardier class
 - spell/caustic-alchemy (locked) -- Bombardier's version of Alchemist's Acid Alchemy
 - spell/lightning-alchemy (locked) -- Bombardier's version of Alchemist's Energy Alchemy
 
+## Testing
+
+See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
+
 ## Changelog
 
 - v1.0.2 Updated for ToME 1.7.6 and rebalanced. Infusions now add elemental damage to melee attacks, spell/enhancement was removed, spell/aegis is unlocked, stats favor Magic, and the bomb coatings were rebalanced. Fixed bugs in Living Lightning, Thunderclap, Dissolving Acid, Caustic Mire and Caustic Cleanse.
