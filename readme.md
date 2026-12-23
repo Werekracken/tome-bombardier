@@ -43,6 +43,14 @@ This addon for [Tales of Maj'Eyal](https://te4.org/) adds a new Bombardier class
 
 See [TESTING.md](TESTING.md) for how the addon is tested and how to run the checks.
 
+## AI disclosure
+
+The code and documentation were written with AI assistance (Claude Code).
+
+## License
+
+The code is licensed under the [GNU GPL v3](LICENSE), the same license as ToME's.
+
 ## Changelog
 
 - v1.0.3 Thunderclap now knocks back the foes it dazes. The disarm of acid bombs now uses Spellpower instead of Mindpower.
