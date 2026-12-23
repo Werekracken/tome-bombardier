@@ -14,15 +14,7 @@ The most coverage and impact from a small number of tests. Each test should prot
 
 Run them before committing **and after every ToME update**.
 
-| Check | What it catches | Windows | Linux | CI (Linux) |
-|---|---|---|---|---|
-| Luacheck | Typos in names, unused code | Yes | Yes | Yes |
-| Unit tests | Bugs in the addon's own logic | Yes | Yes | Yes |
-| Integration tests | ToME changing something the addon relies on, or the addon naming something ToME doesn't have | Yes, needs ToME | No | No |
-
-### Windows
-
-Install LuaJIT with `winget install DEVCOM.LuaJIT`, and put [`luacheck.exe`](https://github.com/lunarmodules/luacheck/releases) in a folder on your PATH. Then this runs everything:
+Install LuaJIT with `winget install DEVCOM.LuaJIT`, and put [`luacheck.exe`](https://github.com/lunarmodules/luacheck/releases) in a folder on your PATH. Then this runs Luacheck, the unit tests and the integration tests:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
@@ -30,16 +22,7 @@ powershell -ExecutionPolicy Bypass -File ./Tools/Check.ps1
 
 The integration tests look for ToME in the default Steam folder. If yours is elsewhere, set `TOME_DIR` to the folder that contains `t-engine.exe`. No DLC is needed. If ToME isn't found, they fail. Without the game, add `-SkipIntegration` to run everything else.
 
-### Linux
-
-Install LuaJIT and Luacheck, for example from your distribution's packages or LuaRocks. Then, from the repo's root folder:
-
-```bash
-luacheck .
-luajit tests/run.lua unit
-```
-
-The integration tests are Windows only: `tests/support/gamecode.lua` uses Windows paths and Windows' own `tar`.
+On Linux, `luacheck .` and `luajit tests/run.lua unit` run everything except the integration tests. Those are Windows only, because `tests/support/gamecode.lua` uses Windows paths and Windows' own `tar`. CI runs those two commands on every pull request, since ToME can't be put on a public server.
 
 ## Approach
 
@@ -58,16 +41,11 @@ If the imitation goes stale, the two disagree.
 
 **Read the game's files, don't start the game.** ToME's archives (`.team`) are zip files. `tests/support/gamecode.lua` reads single files from them with Windows' own `tar`. No game code is copied into this repo.
 
-**Fail quickly and say what broke.** Checks on ToME's text use `gamecode.assertHas`, not LuaUnit's own text checks such as `assertStrContains`. Those put the whole file in the failure message and can take minutes to report it. No test here searches ToME's text yet, because running its code tells more.
-
 ## Decisions
 
 | Decision | Why |
 |---|---|
 | LuaJIT, not Lua 5.3 or later | ToME embeds LuaJIT 2.0.2 (Lua 5.1). Lua 5.3 and later accept code that breaks in the game. |
-| LuaUnit, not busted | LuaUnit is one Lua file, kept in `tests/vendor`. busted needs LuaRocks and compiled modules, which is awkward on Windows. |
-| Integration tests don't run on CI | They need ToME, which can't be put on a public server. |
-| Integration tests fail, not skip, when ToME isn't found | A check that quietly didn't run looks the same as one that passed. |
 | Luck always favors the attacker | Every effect that can land does, so results don't vary. |
 | `tests/`, `Tools/` and this file stay out of the released addon | Players don't need them. ToME loads only `init.lua`, `data`, `hooks` and `overload`, so copy just those. |
 
